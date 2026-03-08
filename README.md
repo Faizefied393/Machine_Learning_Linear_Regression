@@ -1,123 +1,85 @@
-# Whooping Crane Surveillance ML Platform
+# Machine Learning Linear Regression: Predicting Restaurant Profit
 
 ## Overview
-This project, developed by Team 3 – *Birds* at the University of Tulsa, supports the **International Crane Foundation (ICF)** by automating the detection of endangered **Whooping Cranes** from camera trap images using a machine learning-based web application. The platform provides an easy way for biologists to upload images, analyze them using a custom CNN model, and receive results in an Excel format.
+This project applies linear regression with one variable to predict restaurant profit based on city population. The goal is to use historical data from different cities to estimate how profitable a new restaurant location might be. This project demonstrates a foundational machine learning workflow, including data visualization, cost calculation, gradient computation, parameter optimization with gradient descent, and prediction.
 
----
+## Problem Statement
+Suppose a restaurant franchise wants to expand into new cities. The company already has profit data from existing cities and wants to use city population as a feature to estimate potential monthly profit in a new location.
 
-## Key Features
-- Upload multiple images through a simple web interface
-- CNN model classifies images as "bird" or "not bird"
-- Excel report includes filenames and detection results
-- Designed for non-technical users (e.g. field biologists)
-- Includes basic login system (in development)
-- Supports optional AWS S3 cloud storage
-- Processes thousands of images in a single run
+In this project, linear regression is used to model the relationship between:
+- **Input:** city population
+- **Output:** restaurant monthly profit
 
----
+## Dataset
+The dataset contains 97 training examples:
+- `x_train`: city population in units of 10,000
+- `y_train`: monthly restaurant profit in units of $10,000
 
-## Technology Stack
+Examples:
+- A value of `6.1101` in `x_train` represents a population of 61,101
+- A value of `17.592` in `y_train` represents a monthly profit of $175,920
 
-| Component         | Technology         | Purpose                                  |
-|------------------|--------------------|------------------------------------------|
-| Frontend         | HTML, CSS, Jinja2  | User interface for image uploads         |
-| Backend          | Flask (Python)     | Handles file uploads, ML processing      |
-| Machine Learning | PyTorch CNN        | Detects presence of Whooping Cranes      |
-| Output           | pandas, openpyxl   | Generates Excel report                   |
-| Cloud Storage    | AWS S3 (Optional)  | Handles large image batches              |
-| Security         | Login system (WIP) | Basic authentication and access control  |
+## Concepts Demonstrated
+This project covers several core machine learning concepts:
+- Linear regression with one variable
+- Cost function computation
+- Gradient calculation
+- Batch gradient descent
+- Model fitting
+- Prediction on new data
+- Data visualization with scatter plots and fitted regression lines
 
----
+## Implementation
+The project includes the following main steps:
+1. Load and inspect the dataset
+2. Visualize the relationship between population and profit
+3. Implement the cost function for linear regression
+4. Implement gradient computation for model parameters
+5. Use batch gradient descent to learn the optimal values of `w` and `b`
+6. Plot the fitted regression line
+7. Predict restaurant profit for new city populations
 
-## File Structure
-```
-project/
-├── app.py                 # Flask application logic
-├── model.py               # ML model and prediction code
-├── templates/             # HTML templates (LandingPage.html)
-├── static/                # CSS and static images
-├── uploads/               # Temporary image upload storage
-├── requirements.txt       # Python dependencies
-├── .env                   # AWS credentials (not tracked)
-└── README.md              # Project documentation
-```
+## Key Functions
+- `compute_cost(x, y, w, b)`  
+  Computes the mean squared error cost for a given line.
 
----
+- `compute_gradient(x, y, w, b)`  
+  Computes the gradients needed to update the slope and intercept.
 
-## Setup Instructions
+- `gradient_descent(x, y, w, b, ...)`  
+  Iteratively updates the model parameters to minimize cost.
 
-1. **Clone the Repository**
-```bash
-git clone https://github.com/your-org/whooping-crane-detector.git
-cd whooping-crane-detector
-```
+## Results
+After training with gradient descent, the model learned approximate parameters:
 
-2. **Create Virtual Environment**
-```bash
-python -m venv env
-source env/bin/activate  # On Windows: env\Scripts\activate
-```
+- **w = 1.16636235**
+- **b = -3.63029144**
 
-3. **Install Dependencies**
-```bash
-pip install -r requirements.txt
-```
+Example predictions:
+- For a population of **35,000**, predicted profit is about **$4,519.77**
+- For a population of **70,000**, predicted profit is about **$45,342.45**
 
-4. **(Optional) Configure AWS S3**
-Create a `.env` file in the root directory:
-```
-AWS_ACCESS_KEY_ID=your-key
-AWS_SECRET_ACCESS_KEY=your-secret
-AWS_REGION=us-east-1
-S3_BUCKET_NAME=whooping-crane-uploads
-```
+## Visualizations
+### Training Data
+![Training Data Scatter Plot](images/data_scatterplot.png)
 
-5. **Run the App**
-```bash
-python app.py
-```
-Open your browser and go to `http://localhost:5000`
+### Linear Regression Fit
+![Regression Fit](images/regression_fit.png)
 
----
+## What I Learned
+Through this project, I strengthened my understanding of how linear regression works from first principles rather than only using built-in libraries. I implemented the cost function and gradient calculations manually, which helped me understand how gradient descent gradually improves a model by minimizing prediction error.
 
-## Machine Learning Model
-- Type: Convolutional Neural Network (CNN)
-- Input: 128x128 RGB images
-- Output: Binary classification ("Bird"/"No Bird")
-- Accuracy: ~91% overall
-- Current focus: Improving F1-score for rare crane class using:
-  - Oversampling & Undersampling
-  - Class weighting
-  - New image datasets
+## Tools Used
+- Python
+- NumPy
+- Matplotlib
+- Jupyter Notebook
 
----
+## How to Run
+1. Clone this repository
+2. Open the notebook in Jupyter or VS Code
+3. Run the cells in order
+4. Review the plots, learned parameters, and predictions
 
-## Security Features (Planned)
-- User login with password validation
-- Admin access layer for report control
-- File size and type restrictions
-- Secure .env for API keys and AWS credentials
-
----
-
-## Future Development
-- Expand detection to include crane counting
-- Real-time or scheduled uploads via cloud
-- Visual analytics and dashboards
-- Hosting on a domain with SSL encryption
-
----
-
-## Team
-**Team 3 – Birds**  
-University of Tulsa, Cybersecurity Capstone
-
-| Name     | Role                                  |
-|----------|---------------------------------------|
-| Sarah    | Presentation & Communications         |
-| Jalen    | UI Design & Security System           |
-| Helaina  | Application Development & Docs        |
-| Faiz     | Machine Learning, GitHub, & Client Liaison |
-| Zade     | Machine Learning Development          |
-
-**Client:** Raymond Kirkwood, International Crane Foundation
+## Author
+Faiz Tariq
